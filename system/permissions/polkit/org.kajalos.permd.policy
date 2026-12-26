@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>KAJAL OS Project</vendor>
+  <vendor_url>https://kajal-os.example/</vendor_url>
+
+  <action id="org.kajalos.permd.grant">
+    <description>Grant or modify application security permissions</description>
+    <message>Authentication is required to grant or modify application permissions.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.kajalos.permd.revoke">
+    <description>Immediately revoke application permissions</description>
+    <message>Authentication is required to revoke application permissions.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.kajalos.permd.read-history">
+    <description>Read application permission decision history</description>
+    <message>Authentication is required to view permission history.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

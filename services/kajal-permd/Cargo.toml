@@ -1,0 +1,11 @@
+[package]
+name = "kajal-permd"
+description = "Centralized fail-closed permission manager service for KAJAL OS."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+kajal-policy = { path = "../kajal-policy" }
+kajal-audit-schema = { path = "../kajal-audit-schema" }

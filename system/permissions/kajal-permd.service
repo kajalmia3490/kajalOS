@@ -1,0 +1,31 @@
+[Unit]
+Description=KAJAL OS Centralized Permission Manager
+Documentation=file:///usr/share/doc/kajal-os/SECURITY_ARCHITECTURE.md
+After=dbus.service polkit.service
+Wants=polkit.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/kajal-os/kajal-permd
+StateDirectory=kajal-os
+RuntimeDirectory=kajal-os
+RuntimeDirectoryMode=0750
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/kajal-os /run/kajal-os
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

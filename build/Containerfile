@@ -45,6 +45,8 @@ COPY system/firewall/kajal-lockdown.nft /etc/kajal-os/firewall/kajal-lockdown.nf
 COPY system/firewall/kajal-nftables.service /usr/lib/systemd/system/kajal-nftables.service
 COPY system/permissions/default-policy.json /etc/kajal-os/permissions/default-policy.json
 COPY system/permissions/schema.json /etc/kajal-os/permissions/schema.json
+COPY system/permissions/polkit/org.kajalos.permd.policy /usr/share/polkit-1/actions/org.kajalos.permd.policy
+COPY system/permissions/kajal-permd.service /usr/lib/systemd/system/kajal-permd.service
 COPY system/encryption/luks2-tpm2-policy.toml /etc/kajal-os/encryption/luks2-tpm2-policy.toml
 COPY system/monitoring/usbguard-rules.conf /etc/kajal-os/usbguard/rules.conf
 COPY system/updates/cosign-policy.json /etc/containers/policy.json

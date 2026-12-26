@@ -3,6 +3,8 @@ resolver = "2"
 members = [
     "kajal-policy",
     "kajal-audit-schema",
+    "kajal-sandbox",
+    "kajal-permd",
 ]
 
 [workspace.package]

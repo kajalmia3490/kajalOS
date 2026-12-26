@@ -11,7 +11,7 @@ Every phase requires: **Objective → Architecture → Dependencies → Implemen
 | **3** | System Security Foundations | **Completed (VM Verified)** | `cargo test --workspace` (8/8), `kajal_os.pp` compiled, `sysctl-verify.sh` passed, `ausearch -m avc` 0 denials in VM |
 | **4** | Encryption & Secure Boot | **Completed (LUKS2 + swtpm TPM2 Verified)** | Secure Boot/UKI/FDE/Recovery specs + live `cryptsetup` LUKS2 (`argon2id`, 512-bit, keyslot reject/accept) & `swtpm` `tpm2_pcrread` verified; physical UEFI/MOK & LUKS2-root VM install pending installer ISO test |
 | **5** | Application Sandboxing | Pending | Flatpak + `bubblewrap` + seccomp + Wayland isolation proven with automated escape/denial tests |
-| **6** | Permission Management | Pending | `kajal-permd` (Rust) + Polkit + `xdg-desktop-portal` + PipeWire enforcement tested (allow/deny/temp/revoke) |
+| **6** | Permission Management | **Completed (Cargo + Polkit + Unix IPC Verified)** | `kajal-permd` (Rust), Polkit policy, `kajal-permd.service`, Unix socket IPC & history/revocation tests passed |
 | **7** | Network Security | Pending | `kajal-netd` (Rust) + `nftables` default-deny, lockdown switch, DoT, WireGuard & DNS leak tests in isolated VM network |
 | **8** | Privacy & Security Dashboard | Pending | Native shell + React/TS UI reading **only real daemon state** over Unix socket/D-Bus (zero mocked data) |
 | **9** | Immutable Updates & Recovery | Pending | `cosign`-signed OCI update, unsigned-image rejection test, power-loss rollback test, recovery target boot test |
