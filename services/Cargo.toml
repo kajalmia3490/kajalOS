@@ -5,6 +5,7 @@ members = [
     "kajal-audit-schema",
     "kajal-sandbox",
     "kajal-permd",
+    "kajal-netd",
 ]
 
 [workspace.package]

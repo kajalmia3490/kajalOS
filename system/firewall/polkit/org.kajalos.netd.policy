@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>KAJAL OS Project</vendor>
+  <vendor_url>https://kajal-os.example/</vendor_url>
+
+  <action id="org.kajalos.netd.lockdown">
+    <description>Toggle emergency network lockdown</description>
+    <message>Authentication is required to toggle emergency network lockdown.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.kajalos.netd.modify-rules">
+    <description>Modify KAJAL OS firewall and IP/domain blocklist rules</description>
+    <message>Administrator authentication is required to modify firewall rules.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.kajalos.netd.wireguard">
+    <description>Manage WireGuard VPN tunnels</description>
+    <message>Administrator authentication is required to configure WireGuard tunnels.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

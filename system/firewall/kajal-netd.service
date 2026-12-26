@@ -1,0 +1,31 @@
+[Unit]
+Description=KAJAL OS Network Security & Firewall Daemon
+Documentation=file:///usr/share/doc/kajal-os/SECURITY_ARCHITECTURE.md
+After=kajal-nftables.service polkit.service
+Wants=kajal-nftables.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/kajal-os/kajal-netd
+RuntimeDirectory=kajal-os
+RuntimeDirectoryMode=0750
+
+# Hardening (omit NoNewPrivileges if SELinux transitions require it; restrict capabilities strictly)
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/kajal-os
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

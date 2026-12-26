@@ -43,6 +43,9 @@ COPY kernel/modprobe.d/kajal-blacklist.conf /usr/lib/modprobe.d/kajal-blacklist.
 COPY system/firewall/kajal-default.nft /etc/kajal-os/firewall/kajal-default.nft
 COPY system/firewall/kajal-lockdown.nft /etc/kajal-os/firewall/kajal-lockdown.nft
 COPY system/firewall/kajal-nftables.service /usr/lib/systemd/system/kajal-nftables.service
+COPY system/firewall/kajal-netd.service /usr/lib/systemd/system/kajal-netd.service
+COPY system/firewall/resolved-dot.conf /etc/systemd/resolved.conf.d/10-kajal-dot.conf
+COPY system/firewall/polkit/org.kajalos.netd.policy /usr/share/polkit-1/actions/org.kajalos.netd.policy
 COPY system/permissions/default-policy.json /etc/kajal-os/permissions/default-policy.json
 COPY system/permissions/schema.json /etc/kajal-os/permissions/schema.json
 COPY system/permissions/polkit/org.kajalos.permd.policy /usr/share/polkit-1/actions/org.kajalos.permd.policy
