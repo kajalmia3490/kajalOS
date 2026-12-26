@@ -101,6 +101,7 @@ jobs:
             .
           sudo podman push "${IMAGE_LC}:latest"
           sudo podman push "${IMAGE_LC}:${GITHUB_SHA::8}"
+          sudo podman image prune -f
 
       - name: Build bootable installer ISO via bootc-image-builder
         if: inputs.build_iso != false
