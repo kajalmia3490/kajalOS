@@ -1,0 +1,13 @@
+# KAJAL OS — Immutable Update & Rollback Policy (Module G / Phase 9)
+
+[updates]
+backend = "bootc"
+require_signed_images = true
+require_pinned_sha256_digest = true
+allow_downgrade = false
+stage_for_next_boot = true
+max_deployments_retained = 2
+
+[recovery]
+allow_atomic_rollback = true
+verify_signature_before_stage = true

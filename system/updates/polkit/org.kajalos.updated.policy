@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>KAJAL OS Project</vendor>
+  <vendor_url>https://kajal-os.example/</vendor_url>
+
+  <action id="org.kajalos.updated.check">
+    <description>Check for signed KAJAL OS system updates</description>
+    <message>Authentication is required to check for system updates.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.kajalos.updated.stage">
+    <description>Stage a verified KAJAL OS atomic update for next boot</description>
+    <message>Administrator authentication is required to stage an OS update.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.kajalos.updated.rollback">
+    <description>Roll back KAJAL OS to the previous verified deployment</description>
+    <message>Administrator authentication is required to roll back the OS deployment.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

@@ -53,6 +53,8 @@ COPY system/permissions/kajal-permd.service /usr/lib/systemd/system/kajal-permd.
 COPY system/encryption/luks2-tpm2-policy.toml /etc/kajal-os/encryption/luks2-tpm2-policy.toml
 COPY system/monitoring/usbguard-rules.conf /etc/kajal-os/usbguard/rules.conf
 COPY system/updates/cosign-policy.json /etc/containers/policy.json
+COPY system/updates/update-policy.toml /etc/kajal-os/updates/update-policy.toml
+COPY system/updates/polkit/org.kajalos.updated.policy /usr/share/polkit-1/actions/org.kajalos.updated.policy
 COPY system/security/auditd/99-kajal-audit.rules /etc/audit/rules.d/99-kajal-audit.rules
 COPY system/security/selinux/ /usr/share/kajal-os/selinux/
 COPY system/security/sysctl-verify.sh /usr/libexec/kajal-os/sysctl-verify.sh
