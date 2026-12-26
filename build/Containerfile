@@ -1,9 +1,21 @@
-# KAJAL OS — Base Bootable Container Image (Fedora bootc — Phase 2)
-# Status: NOT YET BUILT on this Windows host (requires rootful Podman on Linux/WSL2).
-# Pin BASE_IMAGE to an exact @sha256 digest before any reproducible or production build!
+# KAJAL OS — Multi-Stage Bootable Container Image (Fedora bootc)
+# Supports:
+#   --build-arg KAJAL_DESKTOP=none|gnome|kde  (default: none for fast CI/VM smoke; use gnome/kde for desktop ISO)
+# Pin BASE_IMAGE to an exact @sha256 digest before production GA release!
 
 ARG BASE_IMAGE=quay.io/fedora/fedora-bootc:42
+
+# --- Stage 1: Build memory-safe Rust system daemons ---
+FROM quay.io/fedora/fedora:42 AS rust-builder
+RUN dnf install -y cargo rustc && dnf clean all
+WORKDIR /src
+COPY services/ ./services/
+RUN cargo build --manifest-path services/Cargo.toml --release -p kajal-permd -p kajal-netd
+
+# --- Stage 2: Assemble immutable KAJAL OS image ---
 FROM ${BASE_IMAGE}
+
+ARG KAJAL_DESKTOP=none
 
 LABEL org.opencontainers.image.title="KAJAL OS" \
       org.opencontainers.image.description="Privacy-first, security-focused immutable Linux OS" \
@@ -11,7 +23,6 @@ LABEL org.opencontainers.image.title="KAJAL OS" \
       org.opencontainers.image.version="0.1.0-alpha"
 
 # Install core security, networking, sandbox, and hardware-security packages.
-# Keep attack surface minimal: no legacy X11 stack, no telemetry agents, no build compilers.
 RUN dnf install -y --setopt=install_weak_deps=False \
       nftables \
       usbguard \
@@ -31,7 +42,21 @@ RUN dnf install -y --setopt=install_weak_deps=False \
       policycoreutils-python-utils \
     && dnf clean all
 
-# Install KAJAL OS identity (replaces default branding metadata without removing upstream licenses)
+# Optional Wayland Desktop Environment (for downloadable desktop ISO builds)
+RUN if [ "${KAJAL_DESKTOP}" = "gnome" ]; then \
+      dnf install -y --setopt=install_weak_deps=False \
+        gnome-shell gdm gnome-terminal nautilus gnome-control-center xdg-desktop-portal-gnome orca \
+      && systemctl set-default graphical.target \
+      && systemctl enable gdm.service; \
+    elif [ "${KAJAL_DESKTOP}" = "kde" ]; then \
+      dnf install -y --setopt=install_weak_deps=False \
+        plasma-desktop sddm konsole dolphin xdg-desktop-portal-kde orca \
+      && systemctl set-default graphical.target \
+      && systemctl enable sddm.service; \
+    fi \
+    && dnf clean all
+
+# Install KAJAL OS identity
 COPY system/os-release /usr/lib/os-release
 
 # Install KAJAL OS kernel hardening parameters & module blacklists
@@ -65,8 +90,13 @@ COPY system/security/sysctl-verify.sh /usr/libexec/kajal-os/sysctl-verify.sh
 COPY boot/scripts/verify-boot-integrity.sh /usr/libexec/kajal-os/verify-boot-integrity.sh
 COPY recovery/kajal-recovery.target /usr/lib/systemd/system/kajal-recovery.target
 COPY recovery/RECOVERY_RUNBOOK.md /usr/share/doc/kajal-os/RECOVERY_RUNBOOK.md
+COPY applications/flatpak/global-overrides.conf /var/lib/flatpak/overrides/global
+COPY desktop/wayland/session-policy.toml /etc/kajal-os/wayland-session-policy.toml
+COPY system/security/sandbox/kajal-app.slice /usr/lib/systemd/system/kajal-app.slice
 
-# Install read-only real system posture inspector CLI
+# Install compiled Rust security daemons and posture CLI
+COPY --from=rust-builder /src/services/target/release/kajal-permd /usr/libexec/kajal-os/kajal-permd
+COPY --from=rust-builder /src/services/target/release/kajal-netd /usr/libexec/kajal-os/kajal-netd
 COPY services/kajal-status/kajal_status.py /usr/bin/kajal-status
 
 # Enforce least-privilege file modes (no world-writable policy files)
@@ -85,11 +115,10 @@ RUN chmod 0644 /usr/lib/os-release \
                   /etc/kajal-os/usbguard/rules.conf \
                   /etc/audit/rules.d/99-kajal-audit.rules \
     && chmod 0755 /usr/bin/kajal-status \
+                  /usr/libexec/kajal-os/kajal-permd \
+                  /usr/libexec/kajal-os/kajal-netd \
                   /usr/libexec/kajal-os/sysctl-verify.sh \
                   /usr/libexec/kajal-os/verify-boot-integrity.sh
-
-# Note: `nft -c -f` syntax validation runs in scripts/build-image.sh inside a NET_ADMIN container
-# because rootless OCI builds lack NETLINK_NETFILTER capability.
 
 # Ensure exclusive nftables ownership & keep sshd disabled by default (least privilege)
 RUN systemctl mask firewalld.service || true \
@@ -97,8 +126,6 @@ RUN systemctl mask firewalld.service || true \
     && systemctl enable kajal-nftables.service \
     && systemctl enable auditd.service || true
 
-# Configure default English UTF-8 locale
-RUN localedef -c -f UTF-8 -i en_US en_US.UTF-8 || true
 ENV LANG=en_US.UTF-8
 
 # Verify SELinux remains configured for enforcing mode

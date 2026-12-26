@@ -20,6 +20,7 @@
 | Document | Purpose |
 | --- | --- |
 | [documentation/USER_GUIDE.md](documentation/USER_GUIDE.md) | **Start Here** — Step-by-step guide for users & developers |
+| [documentation/CUSTOMIZE.md](documentation/CUSTOMIZE.md) | **Download, Install & Customize** — GitHub ISO download, USB install & custom OS builds |
 | [documentation/INSTALLATION_GUIDE.md](documentation/INSTALLATION_GUIDE.md) | System requirements, media verification & LUKS2 install steps |
 | [documentation/ARCHITECTURE.md](documentation/ARCHITECTURE.md) | Base OS evaluation, comparisons, substitutions, monorepo design & MVP definition |
 | [documentation/THREAT_MODEL.md](documentation/THREAT_MODEL.md) | Assets, adversaries, trust boundaries, STRIDE analysis & explicit non-goals |

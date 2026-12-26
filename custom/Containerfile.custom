@@ -1,0 +1,21 @@
+# KAJAL OS — User-Customizable Downstream Image Template
+# After installing KAJAL OS on your PC, fork/copy this file to build your own
+# personalized immutable system (apps, dev tools, themes, wallpapers) without losing
+# KAJAL OS security defaults or atomic rollback.
+#
+# Build & switch on your KAJAL OS PC:
+#   podman build -f custom/Containerfile.custom -t localhost/kajal-custom:latest .
+#   sudo bootc switch --transport containers-storage localhost/kajal-custom:latest
+#   sudo systemctl reboot
+
+ARG UPSTREAM_IMAGE=ghcr.io/kajalmia3490/kajal-os:latest
+FROM ${UPSTREAM_IMAGE}
+
+# Example 1: Add your own CLI tools or drivers (uncomment what you want)
+# RUN dnf install -y neovim tmux htop && dnf clean all
+
+# Example 2: Add custom wallpapers or dconf/system defaults
+# COPY my-wallpaper.png /usr/share/backgrounds/kajal-custom.png
+
+# Keep SELinux enforcing intact
+RUN grep -q '^SELINUX=enforcing' /etc/selinux/config
