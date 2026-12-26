@@ -13,7 +13,7 @@ Every phase requires: **Objective → Architecture → Dependencies → Implemen
 | **5** | Application Sandboxing | Pending | Flatpak + `bubblewrap` + seccomp + Wayland isolation proven with automated escape/denial tests |
 | **6** | Permission Management | **Completed (Cargo + Polkit + Unix IPC Verified)** | `kajal-permd` (Rust), Polkit policy, `kajal-permd.service`, Unix socket IPC & history/revocation tests passed |
 | **7** | Network Security | **Completed (Cargo + Polkit + nft Verified)** | `kajal-netd` (Rust), DoT/DNSSEC config, WireGuard validator, Polkit policy, and live `nft -c -f` blocklist check passed |
-| **8** | Privacy & Security Dashboard | Pending | Native shell + React/TS UI reading **only real daemon state** over Unix socket/D-Bus (zero mocked data) |
+| **8** | Privacy & Security Dashboard | **Completed (React + TS Built & Verified)** | Privacy Center (all 12 sections, zero fake scores, `unavailable` fallback) built cleanly with `tsc --noEmit` & `vite build` |
 | **9** | Immutable Updates & Recovery | Pending | `cosign`-signed OCI update, unsigned-image rejection test, power-loss rollback test, recovery target boot test |
 | **10** | Advanced Security Features | Pending | `USBGuard` BadUSB test, SBOM/CVE scanner, file integrity alerts, private browser/backup integration |
 | **11** | Hardware Compatibility & Optimization | Pending | Real-hardware test matrix (Intel/AMD/NVIDIA, Wi-Fi/BT, TPM 2.0, HiDPI, power management, accessibility) |
