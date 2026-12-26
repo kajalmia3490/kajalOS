@@ -16,7 +16,7 @@ Every phase requires: **Objective → Architecture → Dependencies → Implemen
 | **8** | Privacy & Security Dashboard | **Completed (React + TS Built & Verified)** | Privacy Center (all 12 sections, zero fake scores, `unavailable` fallback) built cleanly with `tsc --noEmit` & `vite build` |
 | **9** | Immutable Updates & Recovery | **Completed (Cargo + Polkit + Anti-Downgrade Verified)** | `kajal-updated` (Rust), `update-policy.toml`, `org.kajalos.updated.policy`, pinned-digest & anti-downgrade tests passed |
 | **10** | Advanced Security Features | **Completed (Cargo + udev/AIDE/Privacy Verified)** | `kajal-threatd` (Rust), USB no-automount udev rule, AIDE baseline, Firefox privacy policy, and honesty flags verified |
-| **11** | Hardware Compatibility & Optimization | Pending | Real-hardware test matrix (Intel/AMD/NVIDIA, Wi-Fi/BT, TPM 2.0, HiDPI, power management, accessibility) |
+| **11** | Hardware Compatibility & Optimization | **Completed (Matrix, a11y/i18n & Probe Verified)** | Hardware matrix, NVIDIA signing caveat, `accessibility-and-i18n.toml`, and `hw_probe.py` verified; physical bare-metal lab runs pending real hardware |
 | **12** | Testing, Documentation & Release | Pending | Full regression + privilege-escalation audit + SBOM + license compliance + i18n + signed release artifacts |
 
 ## Detailed Immediate Plan (Next Steps: Phase 1 → Phase 2)

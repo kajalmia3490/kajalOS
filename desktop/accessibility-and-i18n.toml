@@ -1,0 +1,17 @@
+# KAJAL OS — Internationalization, Accessibility & Power Profile Baseline (Phase 11)
+
+[locale]
+default_lang = "en_US.UTF-8"
+supported_keyboards = ["us", "gb", "de", "fr", "es", "jp", "bd"]
+timezone_database = "iana"
+
+[accessibility]
+screen_reader = "orca"
+at_spi_enabled = true
+high_contrast_available = true
+keyboard_navigation_required = true
+reduced_motion_respected = true
+
+[power]
+default_profile = "balanced"
+battery_profile = "power-saver"
