@@ -3,10 +3,10 @@
 #   --build-arg KAJAL_DESKTOP=none|gnome|kde  (default: none for fast CI/VM smoke; use gnome/kde for desktop ISO)
 # Pin BASE_IMAGE to an exact @sha256 digest before production GA release!
 
-ARG BASE_IMAGE=quay.io/fedora/fedora-bootc:42
+ARG BASE_IMAGE=quay.io/fedora/fedora-bootc:44
 
 # --- Stage 1: Build memory-safe Rust system daemons ---
-FROM quay.io/fedora/fedora:42 AS rust-builder
+FROM quay.io/fedora/fedora:44 AS rust-builder
 RUN dnf install -y cargo rustc && dnf clean all
 WORKDIR /src
 COPY services/ ./services/
