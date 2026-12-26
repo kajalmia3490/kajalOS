@@ -52,7 +52,7 @@ jobs:
           python3 scripts/validate_configs.py
           python3 scripts/generate_sbom.py
           for p in 1 2 3 4 5 6 7 8 9 10 11 12; do
-            python3 -m unittest discover -s "tests/phase$p" -v
+            sudo -E python3 -m unittest discover -s "tests/phase$p" -v
           done
 
       - name: Run Rust workspace tests
@@ -82,12 +82,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y podman
 
-      - name: Log in to GitHub Container Registry (GHCR)
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log in to GitHub Container Registry (rootful Podman)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Build KAJAL OS bootc OCI image
         env:
@@ -115,6 +112,7 @@ jobs:
             -v /var/lib/containers/storage:/var/lib/containers/storage \
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type iso \
+            --local \
             --rootfs ext4 \
             "${IMAGE_LC}:latest"
           python3 scripts/generate_sbom.py
