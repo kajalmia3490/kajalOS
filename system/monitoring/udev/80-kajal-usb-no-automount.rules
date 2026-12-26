@@ -1,0 +1,3 @@
+# KAJAL OS — Disable Automatic Mounting of Removable USB Storage (Module I / Phase 10)
+# Users may still mount explicitly via File Manager / Polkit after review.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{UDISKS_AUTO}="0"

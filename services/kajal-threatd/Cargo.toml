@@ -1,0 +1,10 @@
+[package]
+name = "kajal-threatd"
+description = "USB device policy, suspicious process path, and CVE/SBOM matcher for KAJAL OS."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+kajal-audit-schema = { path = "../kajal-audit-schema" }

@@ -52,6 +52,10 @@ COPY system/permissions/polkit/org.kajalos.permd.policy /usr/share/polkit-1/acti
 COPY system/permissions/kajal-permd.service /usr/lib/systemd/system/kajal-permd.service
 COPY system/encryption/luks2-tpm2-policy.toml /etc/kajal-os/encryption/luks2-tpm2-policy.toml
 COPY system/monitoring/usbguard-rules.conf /etc/kajal-os/usbguard/rules.conf
+COPY system/monitoring/udev/80-kajal-usb-no-automount.rules /etc/udev/rules.d/80-kajal-usb-no-automount.rules
+COPY system/monitoring/aide/kajal-aide.conf /etc/kajal-os/aide/kajal-aide.conf
+COPY system/monitoring/threat-monitoring-policy.toml /etc/kajal-os/monitoring/threat-monitoring-policy.toml
+COPY applications/browser/firefox-policies.json /etc/firefox/policies/policies.json
 COPY system/updates/cosign-policy.json /etc/containers/policy.json
 COPY system/updates/update-policy.toml /etc/kajal-os/updates/update-policy.toml
 COPY system/updates/polkit/org.kajalos.updated.policy /usr/share/polkit-1/actions/org.kajalos.updated.policy

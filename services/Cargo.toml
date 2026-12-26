@@ -7,6 +7,7 @@ members = [
     "kajal-permd",
     "kajal-netd",
     "kajal-updated",
+    "kajal-threatd",
 ]
 
 [workspace.package]

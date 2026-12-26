@@ -1,0 +1,21 @@
+# KAJAL OS — Threat, Vulnerability & Privacy Tools Policy (Modules H, I, J / Phase 10)
+
+[malware_scanning]
+# Honest engineering invariant: signature scanning (e.g. ClamAV) is defense-in-depth ONLY.
+signature_scanner_detects_all_malware = false
+optional_clamav_integration = true
+
+[vulnerability_monitoring]
+sbom_cve_matching = true
+aide_integrity_check = true
+flag_execution_from_tmp_or_shm = true
+
+[usb_security]
+usbguard_deny_new_by_default = true
+disable_usb_storage_automount = true
+
+[privacy_tools]
+telemetry_default_enabled = false
+private_browser_enforce_https_only = true
+private_browser_disable_telemetry = true
+encrypted_backup_recommended = true

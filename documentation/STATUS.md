@@ -25,6 +25,7 @@
 - [x] **Phase 7:** Authored `kajal-netd` Rust daemon (`services/kajal-netd/`), DoT/no-LLMNR/no-mDNS config (`system/firewall/resolved-dot.conf`), `org.kajalos.netd.policy`, `kajal-netd.service`, and live `nft -c -f` blocklist tests (`tests/phase7/test_phase7_network.py`).
 - [x] **Phase 8:** Built Privacy & Security Center (`privacy-center/`, React + TypeScript) implementing all 12 required dashboard sections backed strictly by `SystemSnapshot` (`unavailable` when disconnected, zero fake scores), verified via `tsc --noEmit`, `vite build`, and `tests/phase8/test_phase8_dashboard.py`.
 - [x] **Phase 9:** Authored `kajal-updated` Rust crate (`services/kajal-updated/`) enforcing `sha256`-pinned image refs, signature checks, anti-downgrade monotonicity, and `bootc rollback`, plus `update-policy.toml` and `org.kajalos.updated.policy`.
+- [x] **Phase 10:** Authored `kajal-threatd` Rust crate (`services/kajal-threatd/`), USB no-automount udev rule (`80-kajal-usb-no-automount.rules`), AIDE baseline (`kajal-aide.conf`), Firefox privacy `policies.json`, threat monitoring honesty policy, and `tests/phase10/test_phase10_advanced_security.py`.
 - [x] **Live Verification (WSL2 Fedora 44 + QEMU/KVM/OVMF/swtpm):**
   - `cargo test --workspace` passed (8/8 tests across `kajal-policy` and `kajal-audit-schema`).
   - `scripts/build-selinux.sh` compiled `kajal_os.pp` cleanly with `selinux-policy-devel`.
