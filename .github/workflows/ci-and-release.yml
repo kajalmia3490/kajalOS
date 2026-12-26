@@ -3,6 +3,7 @@ name: KAJAL OS — CI, OCI Image & Installer ISO Release
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
