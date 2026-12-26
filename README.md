@@ -19,6 +19,8 @@
 
 | Document | Purpose |
 | --- | --- |
+| [documentation/DOWNLOAD.md](documentation/DOWNLOAD.md) | **Download** — Direct GitHub Releases ISO, GHCR image & checksum links |
+| [documentation/UI_SPECIFICATION.md](documentation/UI_SPECIFICATION.md) | **Total UI Design** — Complete 12-surface KAJAL OS UI specification |
 | [documentation/USER_GUIDE.md](documentation/USER_GUIDE.md) | **Start Here** — Step-by-step guide for users & developers |
 | [documentation/CUSTOMIZE.md](documentation/CUSTOMIZE.md) | **Download, Install & Customize** — GitHub ISO download, USB install & custom OS builds |
 | [documentation/INSTALLATION_GUIDE.md](documentation/INSTALLATION_GUIDE.md) | System requirements, media verification & LUKS2 install steps |
