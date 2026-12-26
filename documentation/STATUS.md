@@ -27,6 +27,7 @@
 - [x] **Phase 9:** Authored `kajal-updated` Rust crate (`services/kajal-updated/`) enforcing `sha256`-pinned image refs, signature checks, anti-downgrade monotonicity, and `bootc rollback`, plus `update-policy.toml` and `org.kajalos.updated.policy`.
 - [x] **Phase 10:** Authored `kajal-threatd` Rust crate (`services/kajal-threatd/`), USB no-automount udev rule (`80-kajal-usb-no-automount.rules`), AIDE baseline (`kajal-aide.conf`), Firefox privacy `policies.json`, threat monitoring honesty policy, and `tests/phase10/test_phase10_advanced_security.py`.
 - [x] **Phase 11:** Authored hardware compatibility matrix (`documentation/HARDWARE_COMPATIBILITY.md`), i18n/accessibility/power profile (`desktop/accessibility-and-i18n.toml`), real hardware probe (`scripts/hw_probe.py`), and `tests/phase11/test_phase11_hardware.py`.
+- [x] **Phase 12:** Authored `INSTALLATION_GUIDE.md`, `PRIVACY_POLICY.md`, `RELEASE_NOTES.md`, CycloneDX 1.5 SBOM generator (`scripts/generate_sbom.py`), and secret-free/release-readiness suite (`tests/phase12/test_phase12_release_readiness.py`).
 - [x] **Live Verification (WSL2 Fedora 44 + QEMU/KVM/OVMF/swtpm):**
   - `cargo test --workspace` passed (8/8 tests across `kajal-policy` and `kajal-audit-schema`).
   - `scripts/build-selinux.sh` compiled `kajal_os.pp` cleanly with `selinux-policy-devel`.

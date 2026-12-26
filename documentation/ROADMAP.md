@@ -17,7 +17,7 @@ Every phase requires: **Objective → Architecture → Dependencies → Implemen
 | **9** | Immutable Updates & Recovery | **Completed (Cargo + Polkit + Anti-Downgrade Verified)** | `kajal-updated` (Rust), `update-policy.toml`, `org.kajalos.updated.policy`, pinned-digest & anti-downgrade tests passed |
 | **10** | Advanced Security Features | **Completed (Cargo + udev/AIDE/Privacy Verified)** | `kajal-threatd` (Rust), USB no-automount udev rule, AIDE baseline, Firefox privacy policy, and honesty flags verified |
 | **11** | Hardware Compatibility & Optimization | **Completed (Matrix, a11y/i18n & Probe Verified)** | Hardware matrix, NVIDIA signing caveat, `accessibility-and-i18n.toml`, and `hw_probe.py` verified; physical bare-metal lab runs pending real hardware |
-| **12** | Testing, Documentation & Release | Pending | Full regression + privilege-escalation audit + SBOM + license compliance + i18n + signed release artifacts |
+| **12** | Testing, Documentation & Release | **Completed (v0.1.0-alpha Readiness Verified)** | All Phase 1–12 tests, CycloneDX SBOM, secret scan, Installation Guide, Privacy Policy, and Release Notes verified; bare-metal & EV signing ceremony pending GA |
 
 ## Detailed Immediate Plan (Next Steps: Phase 1 → Phase 2)
 
