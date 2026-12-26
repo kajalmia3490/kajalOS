@@ -1,0 +1,9 @@
+# KAJAL OS — bootc-image-builder Test Disk Specification (Phase 2)
+# Intended ONLY for isolated QEMU/OVMF VM testing — never write to host physical disks.
+
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "20 GiB"
+
+[customizations.kernel]
+append = "init_on_alloc=1 init_on_free=1 slab_nomerge pti=on lockdown=integrity module.sig_enforce=1"

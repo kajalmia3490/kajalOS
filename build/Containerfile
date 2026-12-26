@@ -1,0 +1,94 @@
+# KAJAL OS — Base Bootable Container Image (Fedora bootc — Phase 2)
+# Status: NOT YET BUILT on this Windows host (requires rootful Podman on Linux/WSL2).
+# Pin BASE_IMAGE to an exact @sha256 digest before any reproducible or production build!
+
+ARG BASE_IMAGE=quay.io/fedora/fedora-bootc:42
+FROM ${BASE_IMAGE}
+
+LABEL org.opencontainers.image.title="KAJAL OS" \
+      org.opencontainers.image.description="Privacy-first, security-focused immutable Linux OS" \
+      org.opencontainers.image.vendor="KAJAL OS Project" \
+      org.opencontainers.image.version="0.1.0-alpha"
+
+# Install core security, networking, sandbox, and hardware-security packages.
+# Keep attack surface minimal: no legacy X11 stack, no telemetry agents, no build compilers.
+RUN dnf install -y --setopt=install_weak_deps=False \
+      nftables \
+      usbguard \
+      wireguard-tools \
+      cryptsetup \
+      tpm2-tools \
+      flatpak \
+      bubblewrap \
+      xdg-desktop-portal \
+      pipewire \
+      wireplumber \
+      polkit \
+      audit \
+      aide \
+      python3 \
+      selinux-policy-targeted \
+      policycoreutils-python-utils \
+    && dnf clean all
+
+# Install KAJAL OS identity (replaces default branding metadata without removing upstream licenses)
+COPY system/os-release /usr/lib/os-release
+
+# Install KAJAL OS kernel hardening parameters & module blacklists
+COPY kernel/kargs.d/00-kajal-hardening.toml /usr/lib/bootc/kargs.d/00-kajal-hardening.toml
+COPY kernel/sysctl.d/99-kajal-hardening.conf /usr/lib/sysctl.d/99-kajal-hardening.conf
+COPY kernel/modprobe.d/kajal-blacklist.conf /usr/lib/modprobe.d/kajal-blacklist.conf
+
+# Install KAJAL OS baseline security policies & systemd units
+COPY system/firewall/kajal-default.nft /etc/kajal-os/firewall/kajal-default.nft
+COPY system/firewall/kajal-lockdown.nft /etc/kajal-os/firewall/kajal-lockdown.nft
+COPY system/firewall/kajal-nftables.service /usr/lib/systemd/system/kajal-nftables.service
+COPY system/permissions/default-policy.json /etc/kajal-os/permissions/default-policy.json
+COPY system/permissions/schema.json /etc/kajal-os/permissions/schema.json
+COPY system/encryption/luks2-tpm2-policy.toml /etc/kajal-os/encryption/luks2-tpm2-policy.toml
+COPY system/monitoring/usbguard-rules.conf /etc/kajal-os/usbguard/rules.conf
+COPY system/updates/cosign-policy.json /etc/containers/policy.json
+COPY system/security/auditd/99-kajal-audit.rules /etc/audit/rules.d/99-kajal-audit.rules
+COPY system/security/selinux/ /usr/share/kajal-os/selinux/
+COPY system/security/sysctl-verify.sh /usr/libexec/kajal-os/sysctl-verify.sh
+COPY boot/scripts/verify-boot-integrity.sh /usr/libexec/kajal-os/verify-boot-integrity.sh
+COPY recovery/kajal-recovery.target /usr/lib/systemd/system/kajal-recovery.target
+COPY recovery/RECOVERY_RUNBOOK.md /usr/share/doc/kajal-os/RECOVERY_RUNBOOK.md
+
+# Install read-only real system posture inspector CLI
+COPY services/kajal-status/kajal_status.py /usr/bin/kajal-status
+
+# Enforce least-privilege file modes (no world-writable policy files)
+RUN chmod 0644 /usr/lib/os-release \
+               /usr/lib/bootc/kargs.d/00-kajal-hardening.toml \
+               /usr/lib/sysctl.d/99-kajal-hardening.conf \
+               /usr/lib/modprobe.d/kajal-blacklist.conf \
+               /usr/lib/systemd/system/kajal-nftables.service \
+               /usr/lib/systemd/system/kajal-recovery.target \
+               /etc/kajal-os/permissions/*.json \
+               /etc/kajal-os/encryption/luks2-tpm2-policy.toml \
+               /etc/containers/policy.json \
+               /usr/share/kajal-os/selinux/* \
+               /usr/share/doc/kajal-os/RECOVERY_RUNBOOK.md \
+    && chmod 0600 /etc/kajal-os/firewall/*.nft \
+                  /etc/kajal-os/usbguard/rules.conf \
+                  /etc/audit/rules.d/99-kajal-audit.rules \
+    && chmod 0755 /usr/bin/kajal-status \
+                  /usr/libexec/kajal-os/sysctl-verify.sh \
+                  /usr/libexec/kajal-os/verify-boot-integrity.sh
+
+# Note: `nft -c -f` syntax validation runs in scripts/build-image.sh inside a NET_ADMIN container
+# because rootless OCI builds lack NETLINK_NETFILTER capability.
+
+# Ensure exclusive nftables ownership & keep sshd disabled by default (least privilege)
+RUN systemctl mask firewalld.service || true \
+    && systemctl disable sshd.service || true \
+    && systemctl enable kajal-nftables.service \
+    && systemctl enable auditd.service || true
+
+# Configure default English UTF-8 locale
+RUN localedef -c -f UTF-8 -i en_US en_US.UTF-8 || true
+ENV LANG=en_US.UTF-8
+
+# Verify SELinux remains configured for enforcing mode
+RUN grep -q '^SELINUX=enforcing' /etc/selinux/config

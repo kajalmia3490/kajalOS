@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kajal-os.example/schemas/permissions-v1.json",
+  "title": "KAJAL OS Centralized Permission Policy",
+  "description": "Strict schema governing application permissions across portal, Flatpak, nftables, PipeWire, BlueZ, and USBGuard backends.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "default_decision", "permissions", "applications"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "default_decision": { "const": "deny" },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "camera",
+        "microphone",
+        "location",
+        "filesystem",
+        "network",
+        "bluetooth",
+        "usb",
+        "screen_recording",
+        "clipboard"
+      ],
+      "patternProperties": {
+        "^(camera|microphone|location|filesystem|network|bluetooth|usb|screen_recording|clipboard)$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default_mode", "enforcement_backing", "supports_ask_every_time", "supports_temporary", "max_temporary_seconds"],
+          "properties": {
+            "default_mode": { "enum": ["allow", "deny", "ask_every_time"] },
+            "enforcement_backing": { "type": "string", "minLength": 3 },
+            "supports_ask_every_time": { "type": "boolean" },
+            "supports_temporary": { "type": "boolean" },
+            "max_temporary_seconds": { "type": "integer", "minimum": 0, "maximum": 86400 },
+            "honesty_note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["app_id", "grants"],
+        "properties": {
+          "app_id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["permission", "mode"],
+              "properties": {
+                "permission": {
+                  "enum": [
+                    "camera",
+                    "microphone",
+                    "location",
+                    "filesystem",
+                    "network",
+                    "bluetooth",
+                    "usb",
+                    "screen_recording",
+                    "clipboard"
+                  ]
+                },
+                "mode": { "enum": ["allow", "deny", "ask_every_time", "temporary"] },
+                "expires_at_epoch_sec": { "type": "integer", "minimum": 0 },
+                "scope": { "type": "string", "maxLength": 256 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

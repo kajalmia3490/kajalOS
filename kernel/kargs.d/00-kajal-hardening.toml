@@ -1,0 +1,36 @@
+# KAJAL OS — Kernel Hardening Arguments (Fedora bootc kargs.d format)
+# Status: Phase 1 baseline — MUST be validated in QEMU/OVMF (Phase 3) before real hardware use.
+
+kargs = [
+  # Zero memory on allocation and free to mitigate use-after-free & info leaks
+  "init_on_alloc=1",
+  "init_on_free=1",
+
+  # Disable slab merging to harden against heap spraying
+  "slab_nomerge",
+
+  # Randomize kernel stack offset on every syscall entry
+  "randomize_kstack_offset=on",
+
+  # Randomize page allocator freelists
+  "page_alloc.shuffle=1",
+
+  # Kernel Page Table Isolation (mitigates Meltdown)
+  "pti=on",
+
+  # Enforce kernel lockdown in integrity mode (blocks unsigned kmods, /dev/mem, kexec tampering)
+  # Trade-off: 'confidentiality' breaks hibernation and some profiling tools; evaluate in Phase 3.
+  "lockdown=integrity",
+
+  # Enforce kernel module cryptographic signatures
+  "module.sig_enforce=1",
+
+  # Enable IOMMU protection against DMA attacks (verify per-hardware in Phase 11)
+  "iommu=force",
+
+  # Disable legacy vsyscall emulation (use vDSO)
+  "vsyscall=none",
+
+  # Disable sysrq by default in production images (override in recovery target)
+  "sysrq_always_enabled=0",
+]

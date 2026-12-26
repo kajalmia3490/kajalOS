@@ -1,0 +1,23 @@
+{
+  "default": [
+    { "type": "reject" }
+  ],
+  "transports": {
+    "docker": {
+      "ghcr.io/kajal-os/kajal-os": [
+        {
+          "type": "sigstoreSigned",
+          "keyPath": "/etc/pki/kajal-os/cosign.pub",
+          "signedIdentity": {
+            "type": "matchRepository"
+          }
+        }
+      ]
+    },
+    "containers-storage": {
+      "": [
+        { "type": "insecureAcceptAnything" }
+      ]
+    }
+  }
+}

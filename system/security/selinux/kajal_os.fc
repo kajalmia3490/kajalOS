@@ -1,0 +1,8 @@
+# KAJAL OS — SELinux File Contexts (Phase 3)
+
+/etc/kajal-os(/.*)?                 gen_context(system_u:object_r:kajal_config_t,s0)
+/var/lib/kajal-os(/.*)?             gen_context(system_u:object_r:kajal_data_t,s0)
+
+/usr/libexec/kajal-os/kajal-permd   --  gen_context(system_u:object_r:kajal_permd_exec_t,s0)
+/usr/libexec/kajal-os/kajal-netd    --  gen_context(system_u:object_r:kajal_netd_exec_t,s0)
+/usr/libexec/kajal-os/kajal-auditd  --  gen_context(system_u:object_r:kajal_auditd_exec_t,s0)

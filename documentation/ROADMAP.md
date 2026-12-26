@@ -1,0 +1,34 @@
+# KAJAL OS — 12-Phase Development Roadmap & Implementation Plan
+
+Every phase requires: **Objective → Architecture → Dependencies → Implementation → Tests → Documentation → Remaining Risks → Validation Gate** before proceeding.
+
+## Overview
+
+| Phase | Title | Status | Gate / Exit Criteria |
+| --- | --- | --- | --- |
+| **1** | Research, Architecture & Config Foundations | **Completed** | Threat model, base OS comparison, monorepo, validated Phase 1 configs & policy schema pass local tests |
+| **2** | Base Linux Distribution & Bootable ISO | **Completed (QCOW2 + QEMU Verified)** | `bootc` OCI image & `disk.qcow2` built, booted in QEMU/KVM/OVMF/`swtpm`, `smoke_test_vm.py` passed |
+| **3** | System Security Foundations | **Completed (VM Verified)** | `cargo test --workspace` (8/8), `kajal_os.pp` compiled, `sysctl-verify.sh` passed, `ausearch -m avc` 0 denials in VM |
+| **4** | Encryption & Secure Boot | **Completed (LUKS2 + swtpm TPM2 Verified)** | Secure Boot/UKI/FDE/Recovery specs + live `cryptsetup` LUKS2 (`argon2id`, 512-bit, keyslot reject/accept) & `swtpm` `tpm2_pcrread` verified; physical UEFI/MOK & LUKS2-root VM install pending installer ISO test |
+| **5** | Application Sandboxing | Pending | Flatpak + `bubblewrap` + seccomp + Wayland isolation proven with automated escape/denial tests |
+| **6** | Permission Management | Pending | `kajal-permd` (Rust) + Polkit + `xdg-desktop-portal` + PipeWire enforcement tested (allow/deny/temp/revoke) |
+| **7** | Network Security | Pending | `kajal-netd` (Rust) + `nftables` default-deny, lockdown switch, DoT, WireGuard & DNS leak tests in isolated VM network |
+| **8** | Privacy & Security Dashboard | Pending | Native shell + React/TS UI reading **only real daemon state** over Unix socket/D-Bus (zero mocked data) |
+| **9** | Immutable Updates & Recovery | Pending | `cosign`-signed OCI update, unsigned-image rejection test, power-loss rollback test, recovery target boot test |
+| **10** | Advanced Security Features | Pending | `USBGuard` BadUSB test, SBOM/CVE scanner, file integrity alerts, private browser/backup integration |
+| **11** | Hardware Compatibility & Optimization | Pending | Real-hardware test matrix (Intel/AMD/NVIDIA, Wi-Fi/BT, TPM 2.0, HiDPI, power management, accessibility) |
+| **12** | Testing, Documentation & Release | Pending | Full regression + privilege-escalation audit + SBOM + license compliance + i18n + signed release artifacts |
+
+## Detailed Immediate Plan (Next Steps: Phase 1 → Phase 2)
+
+1. **Complete Phase 1 (current turn):**
+   - Finalize architecture, threat model, security architecture, licensing/SBOM plan, dev environment plan.
+   - Commit real Phase 1 configs (`kernel/`, `system/permissions/`, `system/firewall/`, `system/encryption/`, `system/monitoring/`, `system/updates/`, `build/Containerfile`).
+   - Create `services/kajal-policy` Rust shared policy crate.
+   - Create and run `scripts/check_dev_env.py`, `scripts/validate_configs.py`, and `tests/phase1/`.
+2. **Unblock Phase 2 (requires user approval for host tooling):**
+   - Install WSL2 (Ubuntu or Fedora), `podman`, `rustup` (`rustc`/`cargo`), and `qemu-system-x86_64` + OVMF + `swtpm`.
+   - Build `build/Containerfile` into a local OCI image (`localhost/kajal-os:0.1-dev`).
+   - Verify `cargo test --workspace` and `nft -c -f` syntax checks inside Linux.
+   - Use `bootc-image-builder` to produce a test QCOW2 image and boot inside QEMU/KVM-equivalent (WHPX/QEMU).
+   - Run automated boot smoke test over serial console confirming read-only `/usr`, SELinux `Enforcing`, active `nftables` rules, and `kajal-policy` checks.

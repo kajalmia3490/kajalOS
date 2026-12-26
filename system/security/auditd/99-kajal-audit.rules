@@ -1,0 +1,29 @@
+## KAJAL OS — Phase 3 Linux Auditd Security Rules
+## Monitors tampering with security policies, SELinux, kernel modules, and privilege escalation.
+
+# Rate-limit audit backlog to prevent log-flooding DoS
+-b 8192
+--backlog_wait_time 60000
+-f 1
+
+# 1. KAJAL OS & security policy tampering
+-w /etc/kajal-os/ -p wa -k kajal_policy_change
+-w /etc/selinux/ -p wa -k selinux_config_change
+-w /etc/containers/policy.json -p wa -k image_trust_change
+-w /usr/lib/sysctl.d/99-kajal-hardening.conf -p wa -k sysctl_hardening_change
+-w /usr/lib/modprobe.d/kajal-blacklist.conf -p wa -k modprobe_blacklist_change
+
+# 2. Kernel module loading & unloading (x86_64)
+-a always,exit -F arch=b64 -S init_module,finit_module,delete_module -k kernel_module_ops
+
+# 3. Privilege escalation & authentication tools
+-w /usr/bin/sudo -p x -k priv_esc_exec
+-w /usr/bin/pkexec -p x -k priv_esc_exec
+-w /etc/sudoers -p wa -k sudoers_change
+-w /etc/sudoers.d/ -p wa -k sudoers_change
+
+# 4. Identity & credential store changes
+-w /etc/passwd -p wa -k identity_change
+-w /etc/group -p wa -k identity_change
+-w /etc/shadow -p wa -k identity_change
+-w /etc/gshadow -p wa -k identity_change

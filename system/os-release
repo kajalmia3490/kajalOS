@@ -1,0 +1,13 @@
+NAME="KAJAL OS"
+VERSION="0.1.0-alpha (Phase 2 Build)"
+RELEASE_TYPE=development
+ID=kajalos
+ID_LIKE=fedora
+VERSION_ID=0.1
+PRETTY_NAME="KAJAL OS 0.1.0-alpha"
+HOME_URL="https://kajal-os.example/"
+BUG_REPORT_URL="https://kajal-os.example/issues"
+SUPPORT_URL="https://kajal-os.example/docs"
+PRIVACY_POLICY_URL="https://kajal-os.example/privacy"
+VARIANT="Community Edition (Dev)"
+VARIANT_ID=community-dev

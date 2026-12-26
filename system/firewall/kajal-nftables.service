@@ -1,0 +1,31 @@
+[Unit]
+Description=KAJAL OS Default-Deny nftables Firewall Policy
+Documentation=file:///usr/share/doc/kajal-os/SECURITY_ARCHITECTURE.md
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+Conflicts=shutdown.target firewalld.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/kajal-os/firewall/kajal-default.nft
+ExecReload=/usr/sbin/nft -f /etc/kajal-os/firewall/kajal-default.nft
+ExecStop=/usr/sbin/nft delete table inet kajal
+
+# Service sandboxing (least privilege; omit NoNewPrivileges so SELinux init_t -> iptables_t transition succeeds)
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,26 @@
+#!/usr/sbin/nft -f
+# KAJAL OS — Emergency Network Lockdown Ruleset (Kill Switch)
+# Blocks ALL non-loopback inbound, forwarded, and outbound traffic atomically.
+# Status: Phase 1 baseline — validate with `nft -c -f` and test recovery in VM (Phase 7).
+
+table inet kajal
+delete table inet kajal
+
+table inet kajal {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "lo" accept
+    drop
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+  }
+
+  chain output {
+    type filter hook output priority 0; policy drop;
+    oifname "lo" accept
+    limit rate 5/minute burst 10 packets log prefix "KAJAL-LOCKDOWN-OUT-DROP: " level warn
+    drop
+  }
+}

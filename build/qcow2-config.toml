@@ -1,0 +1,14 @@
+# KAJAL OS — bootc-image-builder QCOW2 VM Test Configuration (Phase 2)
+# Copy this file to build/out/qcow2-config.local.toml (gitignored) and inject a locally generated
+# SHA-512 password hash or SSH public key BEFORE building a test QCOW2 VM image.
+# Never commit real hashes, passwords, or keys to git.
+
+[customizations.kernel]
+append = "init_on_alloc=1 init_on_free=1 slab_nomerge pti=on lockdown=integrity module.sig_enforce=1"
+
+# Example (uncomment ONLY in your gitignored local copy):
+# [[customizations.user]]
+# name = "kajaldev"
+# description = "KAJAL OS VM Test User"
+# password = "REPLACE_WITH_LOCAL_SHA512_CRYPT_HASH"
+# groups = ["wheel"]

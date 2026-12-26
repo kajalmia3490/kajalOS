@@ -1,0 +1,20 @@
+# KAJAL OS — UEFI Secure Boot & Measured Boot Policy (Module A / Phase 4)
+
+[secure_boot]
+required = true
+allow_unsigned_boot_components = false
+# Primary commercial path: shim signed by Microsoft UEFI CA + KAJAL OS MOK/db key.
+# Custom-only path: user-enrolled PK/KEK/db keys (zero third-party CA trust).
+boot_chain_modes = ["shim_plus_kajal_db", "custom_pk_kek_db"]
+bootloader = "systemd-boot"
+uki_required = true
+
+[measured_boot]
+tpm2_required_for_sealed_unlock = true
+# PCRs measured across firmware -> drivers -> bootloader -> Secure Boot policy -> UKI sections
+pcr_bank = "sha256"
+expected_pcrs = [0, 2, 4, 7, 11]
+
+[recovery]
+dedicated_recovery_uki_required = true
+recovery_must_be_signed = true

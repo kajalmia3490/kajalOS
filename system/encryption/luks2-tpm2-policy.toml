@@ -1,0 +1,31 @@
+# KAJAL OS — Full Disk Encryption & TPM 2.0 Policy Specification
+# Never store encryption keys, recovery passphrases, or keyfiles in plaintext on disk or in logs.
+
+[luks2]
+format = "luks2"
+cipher = "aes-xts-plain64"
+key_size_bits = 512
+sector_size_bytes = 4096
+hash = "sha512"
+kdf = "argon2id"
+pbkdf_memory_kib = 1048576
+pbkdf_iterations = 4
+allow_discards = false # Trade-off: TRIM leaks block usage metadata; users may opt in for SSD lifespan.
+
+[recovery]
+require_offline_recovery_key = true
+recovery_key_min_entropy_bits = 192
+store_recovery_key_plaintext_on_disk = false
+
+[tpm2]
+# Recommended modes: "passphrase_only" or "tpm2_with_pin".
+# "tpm2_auto_unlock" is weaker against stolen powered-off laptops and MUST require explicit opt-in warning.
+default_unlock_mode = "tpm2_with_pin"
+require_pin = true
+# PCR bindings for signed UKI boot path (validate exact PCRs in Phase 4 QEMU/swtpm):
+# 0 = UEFI firmware, 2 = UEFI drivers, 4 = boot manager, 7 = Secure Boot policy, 11 = UKI sections
+pcr_bindings = [0, 2, 4, 7, 11]
+
+[external_storage]
+default_encrypt_new_volumes = true
+automount_removable_media = false

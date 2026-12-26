@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "default_decision": "deny",
+  "permissions": {
+    "camera": {
+      "default_mode": "ask_every_time",
+      "enforcement_backing": "xdg-desktop-portal-camera + PipeWire",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 3600,
+      "honesty_note": "Dynamic prompt applies to sandboxed apps using portals; static --device=all overrides bypass prompting."
+    },
+    "microphone": {
+      "default_mode": "ask_every_time",
+      "enforcement_backing": "PipeWire session permissions + WirePlumber",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 3600,
+      "honesty_note": "Requires PipeWire-native isolation; legacy PulseAudio direct socket access is denied by default."
+    },
+    "location": {
+      "default_mode": "deny",
+      "enforcement_backing": "xdg-desktop-portal-location + GeoClue agent",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 1800,
+      "honesty_note": "Apps with network access may still infer approximate IP geolocation externally."
+    },
+    "filesystem": {
+      "default_mode": "ask_every_time",
+      "enforcement_backing": "Flatpak bubblewrap + xdg-desktop-portal-filechooser",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 3600,
+      "honesty_note": "Grants access only to user-selected documents via portal; home directory denied by default."
+    },
+    "network": {
+      "default_mode": "deny",
+      "enforcement_backing": "Flatpak --unshare=network + nftables cgroup rules",
+      "supports_ask_every_time": false,
+      "supports_temporary": true,
+      "max_temporary_seconds": 86400,
+      "honesty_note": "Per-app network revocation may terminate active sockets; unsandboxed CLI tools inherit user session policy."
+    },
+    "bluetooth": {
+      "default_mode": "deny",
+      "enforcement_backing": "BlueZ D-Bus policy + Flatpak sandbox",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 3600,
+      "honesty_note": "Applies to sandboxed desktop applications; raw HCI requires privileged capability."
+    },
+    "usb": {
+      "default_mode": "deny",
+      "enforcement_backing": "USBGuard + Flatpak device filtering",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 3600,
+      "honesty_note": "Kernel-level USB authorization enforced by USBGuard for newly attached devices."
+    },
+    "screen_recording": {
+      "default_mode": "ask_every_time",
+      "enforcement_backing": "Wayland + xdg-desktop-portal-screencast + PipeWire",
+      "supports_ask_every_time": true,
+      "supports_temporary": true,
+      "max_temporary_seconds": 3600,
+      "honesty_note": "Enforced strictly on Wayland sessions; legacy X11/XWayland clients may weaken isolation if enabled."
+    },
+    "clipboard": {
+      "default_mode": "ask_every_time",
+      "enforcement_backing": "Wayland focus isolation + org.freedesktop.portal.Clipboard",
+      "supports_ask_every_time": false,
+      "supports_temporary": false,
+      "max_temporary_seconds": 0,
+      "honesty_note": "Focused Wayland windows can read user-initiated paste events; background sniffing is blocked."
+    }
+  },
+  "applications": []
+}

@@ -1,0 +1,18 @@
+## <summary>KAJAL OS SELinux policy interfaces.</summary>
+
+########################################
+## <summary>
+##  Allow reading KAJAL OS configuration files.
+## </summary>
+## <param name="domain">
+##  <summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`kajal_read_config',`
+    gen_require(`
+        type kajal_config_t;
+    ')
+
+    allow $1 kajal_config_t:dir list_dir_perms;
+    allow $1 kajal_config_t:file read_file_perms;
+')

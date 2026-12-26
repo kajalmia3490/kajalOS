@@ -1,0 +1,58 @@
+#!/usr/sbin/nft -f
+# KAJAL OS — Default-Deny Firewall Ruleset (nftables)
+# Status: Phase 1 baseline — validate syntax with `nft -c -f` in Linux (Phase 2/7).
+# IMPORTANT: Do NOT run firewalld simultaneously with this table owner; pick one manager.
+
+table inet kajal
+delete table inet kajal
+
+table inet kajal {
+  chain input {
+    type filter hook input priority 0; policy drop;
+
+    # Allow loopback traffic
+    iifname "lo" accept
+
+    # Drop invalid connection states early
+    ct state invalid drop
+
+    # Allow return traffic for user-initiated connections
+    ct state established,related accept
+
+    # Essential ICMPv6 for IPv6 Neighbor Discovery & Path MTU
+    ip6 nexthdr icmpv6 icmpv6 type {
+      destination-unreachable,
+      packet-too-big,
+      time-exceeded,
+      parameter-problem,
+      nd-neighbor-solicit,
+      nd-neighbor-advert,
+      nd-router-advert
+    } accept
+
+    # Essential IPv4 ICMP error feedback (rate-limited)
+    ip protocol icmp icmp type {
+      destination-unreachable,
+      time-exceeded,
+      parameter-problem
+    } limit rate 10/second accept
+
+    # DHCP client replies (UDP 68)
+    udp sport 67 udp dport 68 accept
+
+    # Log and drop all other unsolicited inbound traffic (rate-limited to avoid log DoS)
+    limit rate 5/minute burst 10 packets log prefix "KAJAL-FW-IN-DROP: " level info
+    drop
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+  }
+
+  chain output {
+    type filter hook output priority 0; policy accept;
+
+    # Drop invalid outbound packets
+    ct state invalid drop
+  }
+}

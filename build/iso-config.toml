@@ -1,0 +1,19 @@
+# KAJAL OS — bootc-image-builder ISO Configuration (Phase 2)
+# IMPORTANT: Do NOT add [[customizations.user]] to this file — bootc-image-builder forbids
+# combining [customizations.user] with [customizations.installer.kickstart] for ISO builds.
+# SECURITY: Zero hardcoded passwords or private keys. Users set LUKS2 & account credentials interactively.
+
+[customizations.installer.kickstart]
+contents = """
+lang en_US.UTF-8
+keyboard us
+timezone UTC --utc
+selinux --enforcing
+rootpw --lock
+bootloader --location=mbr --append="init_on_alloc=1 init_on_free=1 slab_nomerge pti=on lockdown=integrity module.sig_enforce=1"
+clearpart --all --initlabel --disklabel=gpt
+part /boot/efi --fstype=efi --size=600
+part /boot --fstype=ext4 --size=1024
+part / --fstype=ext4 --grow --encrypted --luks-version=luks2 --pbkdf=argon2id
+network --bootproto=dhcp --device=link --activate --onboot=on
+"""

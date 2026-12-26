@@ -1,0 +1,66 @@
+policy_module(kajal_os, 0.1.0)
+
+########################################
+# KAJAL OS — Phase 3 SELinux Type Enforcement Policy
+# Status: Phase 3 baseline — compile & test via checkmodule/semodule_package in Fedora VM.
+# Never declare permissive domains here; all KAJAL daemons run strictly confined.
+########################################
+
+require {
+    type kernel_t;
+    type init_t;
+    type etc_t;
+    type var_lib_t;
+    type var_log_t;
+    type proc_t;
+    type sysfs_t;
+    type net_conf_t;
+    type system_dbusd_t;
+    class dir { getattr search open read write add_name remove_name };
+    class file { getattr open read write create unlink append lock };
+    class process { fork sigchld signal signull };
+    class unix_stream_socket { create connect read write getattr getopt setopt };
+    class netlink_netfilter_socket { create bind getattr read write setopt getopt };
+    class capability { net_admin audit_write dac_read_search };
+}
+
+# --- Types ---
+type kajal_config_t;
+files_config_file(kajal_config_t)
+
+type kajal_data_t;
+files_type(kajal_data_t)
+
+type kajal_permd_t;
+type kajal_permd_exec_t;
+init_daemon_domain(kajal_permd_t, kajal_permd_exec_t)
+
+type kajal_netd_t;
+type kajal_netd_exec_t;
+init_daemon_domain(kajal_netd_t, kajal_netd_exec_t)
+
+type kajal_auditd_t;
+type kajal_auditd_exec_t;
+init_daemon_domain(kajal_auditd_t, kajal_auditd_exec_t)
+
+# --- kajal_permd_t: Permission Manager ---
+allow kajal_permd_t kajal_config_t:dir { getattr search open read };
+allow kajal_permd_t kajal_config_t:file { getattr open read };
+allow kajal_permd_t kajal_data_t:dir { getattr search open read write add_name remove_name };
+allow kajal_permd_t kajal_data_t:file { getattr open read write create unlink lock };
+allow kajal_permd_t system_dbusd_t:unix_stream_socket { connect read write getattr };
+
+# --- kajal_netd_t: Firewall & Lockdown Manager ---
+allow kajal_netd_t kajal_config_t:dir { getattr search open read };
+allow kajal_netd_t kajal_config_t:file { getattr open read };
+allow kajal_netd_t self:capability net_admin;
+allow kajal_netd_t self:netlink_netfilter_socket { create bind getattr read write setopt getopt };
+allow kajal_netd_t net_conf_t:file { getattr open read };
+
+# --- kajal_auditd_t: Security Event & SQLite Store ---
+allow kajal_auditd_t kajal_data_t:dir { getattr search open read write add_name remove_name };
+allow kajal_auditd_t kajal_data_t:file { getattr open read write create append lock };
+allow kajal_auditd_t var_log_t:dir { getattr search open read };
+allow kajal_auditd_t var_log_t:file { getattr open read };
+allow kajal_auditd_t proc_t:file { getattr open read };
+allow kajal_auditd_t sysfs_t:file { getattr open read };

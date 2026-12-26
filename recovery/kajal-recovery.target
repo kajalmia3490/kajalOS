@@ -1,0 +1,6 @@
+[Unit]
+Description=KAJAL OS Offline Recovery Target
+Documentation=file:///usr/share/doc/kajal-os/RECOVERY_RUNBOOK.md
+Requires=systemd-journald.socket
+After=systemd-journald.socket
+AllowIsolate=yes
