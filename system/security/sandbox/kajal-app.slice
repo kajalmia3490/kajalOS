@@ -1,0 +1,13 @@
+# KAJAL OS — cgroups v2 Resource Limit Slice for Sandboxed Applications
+[Unit]
+Description=KAJAL OS Sandboxed Application Resource Slice
+Before=slices.target
+
+[Slice]
+MemoryAccounting=yes
+MemoryHigh=3G
+MemoryMax=4G
+TasksAccounting=yes
+TasksMax=512
+CPUAccounting=yes
+CPUQuota=200%

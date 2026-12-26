@@ -1,0 +1,12 @@
+# KAJAL OS — Wayland Desktop Isolation Policy (Phase 5)
+
+[session]
+wayland_only = true
+enable_x11_session = false
+enable_xwayland_by_default = false
+
+[portals]
+require_portal_for_camera = true
+require_portal_for_screencast = true
+require_portal_for_filechooser = true
+require_portal_for_clipboard = true
