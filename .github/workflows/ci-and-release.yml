@@ -75,8 +75,10 @@ jobs:
 
       - name: Free disk space for OS image build
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
-          df -h
+          sudo systemctl stop docker docker.socket || true
+          sudo rm -rf /var/lib/docker /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /usr/share/swift /usr/local/.ghcup /opt/hostedtoolcache || true
+          sudo apt-get clean
+          df -h /
 
       - name: Install Podman
         run: |
@@ -102,7 +104,9 @@ jobs:
             .
           sudo podman push "${IMAGE_LC}:latest"
           sudo podman push "${IMAGE_LC}:${GITHUB_SHA::8}"
+          sudo podman rmi quay.io/fedora/fedora:44 || true
           sudo podman image prune -f
+          df -h /
 
       - name: Build bootable installer ISO via bootc-image-builder
         if: github.event_name != 'workflow_dispatch' || inputs.build_iso
@@ -113,6 +117,7 @@ jobs:
             -v "$(pwd)/build/out:/output" \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
             quay.io/centos-bootc/bootc-image-builder:latest \
+            --log-level info \
             --type iso \
             --local \
             --rootfs ext4 \
