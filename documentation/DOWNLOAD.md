@@ -16,7 +16,10 @@
 
 ## Quick Verification & Install
 
-1. Download `install.iso` and `SHA256SUMS` from **Releases**.
+1. Download `install.iso` (or all `install.iso.part-*` files if split for GitHub's 2 GiB asset limit) and `SHA256SUMS` from **Releases**.
+   - If downloaded as `install.iso.part-*`, combine them first:
+     - **Windows (`cmd`):** `copy /b install.iso.part-* install.iso`
+     - **Linux:** `cat install.iso.part-* > install.iso`
 2. Verify checksum:
    - **Windows PowerShell:** `Get-FileHash .\install.iso -Algorithm SHA256`
    - **Linux:** `sha256sum -c SHA256SUMS`

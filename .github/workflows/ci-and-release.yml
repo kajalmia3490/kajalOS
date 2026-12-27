@@ -105,7 +105,7 @@ jobs:
           sudo podman image prune -f
 
       - name: Build bootable installer ISO via bootc-image-builder
-        if: inputs.build_iso != false
+        if: github.event_name != 'workflow_dispatch' || inputs.build_iso
         run: |
           mkdir -p build/out
           sudo podman run --rm --privileged \
@@ -118,16 +118,26 @@ jobs:
             --rootfs ext4 \
             "${IMAGE_LC}:latest"
           python3 scripts/generate_sbom.py
-          (cd build/out/bootiso && sha256sum install.iso > SHA256SUMS)
+          (
+            cd build/out/bootiso
+            sha256sum install.iso > SHA256SUMS
+            SIZE=$(stat -c%s install.iso)
+            # GitHub Releases enforces a 2 GiB (2147483648 bytes) per-asset limit
+            if [ "$SIZE" -gt 2000000000 ]; then
+              split -b 1900M install.iso install.iso.part-
+              rm -f install.iso
+              sha256sum install.iso.part-* >> SHA256SUMS
+            fi
+          )
 
       - name: Publish ISO & SBOM to GitHub Release
-        if: inputs.build_iso != false
+        if: github.event_name != 'workflow_dispatch' || inputs.build_iso
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name == 'main' && format('v0.1.0-alpha-{0}', github.run_number) || github.ref_name }}
           name: KAJAL OS (${{ github.ref_name }})
           prerelease: true
           files: |
-            build/out/bootiso/install.iso
+            build/out/bootiso/install.iso*
             build/out/bootiso/SHA256SUMS
             build/out/kajal-os-0.1.0-alpha.cdx.json
