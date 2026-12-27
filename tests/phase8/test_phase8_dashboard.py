@@ -22,9 +22,20 @@ class TestPhase8PrivacyCenter(unittest.TestCase):
             "10. Security Events",
             "11. Privacy Settings",
             "12. Security Recommendations",
+            "13. Customization Studio",
         ]
         for label in required_labels:
             self.assertIn(label, app)
+
+    def test_customization_panel_uses_allowlist_and_no_token_persistence(self) -> None:
+        pr_ts = (REPO_ROOT / "privacy-center/src/githubPr.ts").read_text(encoding="utf-8")
+        panel = (REPO_ROOT / "privacy-center/src/CustomizationPanel.tsx").read_text(encoding="utf-8")
+        self.assertIn("ALLOWED_CUSTOM_FILES", pr_ts)
+        self.assertIn("isAllowedCustomFile", pr_ts)
+        self.assertNotIn("localStorage.setItem", pr_ts)
+        self.assertNotIn("localStorage.setItem", panel)
+        self.assertNotIn("sessionStorage.setItem", panel)
+        self.assertNotIn("ghp_", pr_ts)
 
     def test_no_fake_security_scores_or_mock_data(self) -> None:
         for rel in ("privacy-center/src/App.tsx", "privacy-center/src/types.ts", "privacy-center/src/recommendations.ts"):

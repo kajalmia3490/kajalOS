@@ -112,4 +112,5 @@ export type DashboardSectionId =
   | "integrity"
   | "events"
   | "settings"
-  | "recommendations";
+  | "recommendations"
+  | "customize";

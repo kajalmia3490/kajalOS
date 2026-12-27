@@ -1,0 +1,13 @@
+/* KAJAL OS — User-Customizable Workspace Theme Variables
+ * Users can edit these variables in Customization Studio (Section 13)
+ * and submit an automated GitHub Pull Request.
+ */
+:root {
+  --kajal-bg: #0f141b;
+  --kajal-panel: #141b24;
+  --kajal-card: #161e29;
+  --kajal-border: #263140;
+  --kajal-accent: #3b82f6;
+  --kajal-text: #e6edf3;
+  --kajal-muted: #93a4b8;
+}

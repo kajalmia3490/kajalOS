@@ -65,6 +65,37 @@ jobs:
           npm ci || npm install
           npm run build
 
+  deploy-oci-on-merge:
+    name: Deploy Updated OCI Image to GHCR (on PR Merge to main)
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+
+      - name: Log in to GitHub Container Registry (rootful Podman)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and push updated KAJAL OS OCI image
+        env:
+          IMAGE_LC: ghcr.io/${{ github.repository_owner }}/kajal-os
+        run: |
+          IMAGE_LC="$(echo "$IMAGE_LC" | tr '[:upper:]' '[:lower:]')"
+          sudo podman build \
+            --build-arg "KAJAL_DESKTOP=gnome" \
+            -f build/Containerfile \
+            -t "${IMAGE_LC}:latest" \
+            -t "${IMAGE_LC}:${GITHUB_SHA::8}" \
+            .
+          sudo podman push "${IMAGE_LC}:latest"
+          sudo podman push "${IMAGE_LC}:${GITHUB_SHA::8}"
+
   build-and-publish:
     name: Build OCI Image (GHCR) & Bootable Installer ISO
     needs: verify

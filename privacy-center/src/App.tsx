@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CustomizationPanel } from "./CustomizationPanel";
 import { deriveRecommendations } from "./recommendations";
 import {
   EMPTY_UNCONNECTED_SNAPSHOT,
@@ -20,6 +21,7 @@ const SECTIONS: { id: DashboardSectionId; label: string }[] = [
   { id: "events", label: "10. Security Events" },
   { id: "settings", label: "11. Privacy Settings" },
   { id: "recommendations", label: "12. Security Recommendations" },
+  { id: "customize", label: "13. Customization Studio" },
 ];
 
 declare global {
@@ -269,6 +271,8 @@ export function App() {
             </ul>
           </section>
         )}
+
+        {active === "customize" && <CustomizationPanel />}
       </main>
     </div>
   );
